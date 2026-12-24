@@ -441,31 +441,6 @@
     }
   }
 
-  // Replace the public page's login handler without touching its message API.
-  // Both username and passphrase are case-insensitive.
-  window.checkLogin = function checkLogin() {
-    const username=document.getElementById('username').value.trim().toLowerCase();
-    const passphrase=document.getElementById('password').value.trim().toLowerCase();
-    const user=username==='jing' && passphrase==='zhanv' ? 'Jing'
-      : username==='allen' && passphrase==='haonanren' ? 'Allen' : null;
-    if(!user){
-      document.getElementById('login-error').style.display='block';
-      return;
-    }
-    // This global variable is used by the existing GitHub message sender.
-    currentCurrentUser=user;
-    document.getElementById('login-error').style.display='none';
-    document.getElementById('login-overlay').style.opacity='0';
-    setTimeout(()=>{
-      document.getElementById('login-overlay').style.display='none';
-      document.getElementById('app-content').style.display='block';
-      document.getElementById('greeting-text').textContent=
-        user==='Jing' ? 'J ❤️ A' : 'A ❤️ J';
-      window.initHeart();
-      loadMessagesFromGitHub();
-    },500);
-  };
-
   // Override only the animation, before checkLogin() calls initHeart().
   window.initHeart = startWebGLHeart;
 
